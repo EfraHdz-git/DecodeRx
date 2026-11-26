@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="/decoderx/">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DecodeRx</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%230a63be%22/><path d=%22M9.5 8.5h6a4.25 4.25 0 0 1 0 8.5h-6zm0 8.5v7m5-7 8 8m0-8-8 8%22 stroke=%22%23fff%22 stroke-width=%222.4%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/></svg>">
+  <link rel="stylesheet" href="static/css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container d-flex align-items-center justify-content-between">
+      <div class="d-flex align-items-center gap-2">
+        <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0a63be"/><path d="M9.5 8.5h6a4.25 4.25 0 0 1 0 8.5h-6zm0 8.5v7m5-7 8 8m0-8-8 8" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div class="lh-sm">
+          <div class="brand">DecodeRx</div>
+          <div class="brand-sub">Medication Assistant</div>
+        </div>
+      </div>
+      <div class="d-flex align-items-center gap-2">
+        <span class="aws-badge"><img src="https://a0.awsstatic.com/libra-css/images/logos/aws_logo_smile_179x109.png" alt="" width="20">Hosted on AWS</span>
+        <button class="btn btn-sm btn-outline-secondary" type="button" data-bs-toggle="offcanvas" data-bs-target="#historyPanel" aria-label="Recent lookups">
+        <i class="bi bi-clock-history"></i>
+      </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container py-4">
+    <section class="search-card">
+      <form id="codeForm" class="d-flex gap-2">
+        <input type="text" class="form-control form-control-lg" id="codeInput" maxlength="60" autocomplete="off"
+               placeholder="Medication name or code, e.g. Ibuprofen or AMLO-10" aria-label="Medication name or code" required>
+        <button class="btn btn-primary btn-lg px-4" type="submit">Look up</button>
+      </form>
+      <div class="search-alt">
+        <label class="btn btn-outline-secondary" for="medImageInput">
+          <i class="bi bi-camera me-1"></i>Scan a photo
+        </label>
+        <input type="file" id="medImageInput" accept="image/*" capture="environment" hidden>
+        <button type="button" id="voiceBtn" class="btn btn-outline-secondary">
+          <i class="bi bi-mic me-1"></i><span>Voice</span>
+        </button>
+      </div>
+    </section>
+
+    <div id="status" class="status" hidden></div>
+
+    <section id="results" class="row g-4 mt-1" hidden>
+      <div class="col-lg-8">
+        <article class="result-card">
+          <div class="d-flex justify-content-between align-items-start gap-2">
+            <div>
+              <h1 id="medName" class="med-name"></h1>
+              <div id="medMaker" class="med-maker"></div>
+            </div>
+            <div class="d-flex gap-1">
+              <button type="button" id="speakBtn" class="btn btn-sm btn-outline-secondary" aria-label="Read aloud"><i class="bi bi-volume-up"></i></button>
+              <button type="button" id="copyBtn" class="btn btn-sm btn-outline-secondary" aria-label="Copy"><i class="bi bi-copy"></i></button>
+            </div>
+          </div>
+          <div id="medBody"></div>
+        </article>
+      </div>
+      <div class="col-lg-4">
+        <h2 class="panel-title">Related medications</h2>
+        <div id="similarMeds" class="d-grid gap-2"></div>
+      </div>
+    </section>
+
+    <section class="stack-panel">
+      <button class="btn btn-sm btn-outline-secondary" type="button" data-bs-toggle="collapse" data-bs-target="#techStack" aria-expanded="false" aria-controls="techStack">
+        <i class="bi bi-code-slash me-1"></i>Tech stack
+      </button>
+      <div class="collapse" id="techStack">
+        <div class="stack-card">
+          <div class="row g-3">
+            <div class="col-md-4">
+              <h3 class="stack-group">AI</h3>
+              <div class="d-flex flex-wrap gap-1"><span class="stack-tag">Claude Haiku 4.5</span><span class="stack-tag">Amazon Bedrock</span><span class="stack-tag">Claude vision</span><span class="stack-tag">Structured tool output</span></div>
+            </div>
+            <div class="col-md-4">
+              <h3 class="stack-group">Application</h3>
+              <div class="d-flex flex-wrap gap-1"><span class="stack-tag">Python</span><span class="stack-tag">Flask</span><span class="stack-tag">JavaScript</span><span class="stack-tag">Bootstrap</span><span class="stack-tag">Web Speech API</span></div>
+            </div>
+            <div class="col-md-4">
+              <h3 class="stack-group">Hosting</h3>
+              <div class="d-flex flex-wrap gap-1"><span class="stack-tag">AWS EC2</span><span class="stack-tag">IAM instance role</span><span class="stack-tag">Nginx</span><span class="stack-tag">Gunicorn</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <p class="disclaimer">AI-generated reference information. It can be wrong and is not medical advice; always confirm with a pharmacist or doctor.</p>
+  </main>
+
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="historyPanel" aria-labelledby="historyTitle">
+    <div class="offcanvas-header">
+      <h5 class="offcanvas-title" id="historyTitle">Recent lookups</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body" id="historyContent"></div>
+  </div>
+
+  <div id="spinnerOverlay" hidden>
+    <div class="spinner-border text-primary" role="status"></div>
+    <div id="spinnerText">Looking up medication...</div>
+  </div>
+
+  <script>const initialSearch = {{ initial_search|tojson }};</script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="static/js/app.js"></script>
+</body>
+</html>
