@@ -91,6 +91,8 @@ Production runs under Gunicorn: `gunicorn application:application`.
 - Voice search depends on browser support for the Web Speech API (Chrome, Edge and Safari; not Firefox).
 - Photo identification only reads visible text (names or imprint codes); it does not identify a pill by shape or color.
 
+> **About this repository.** This is a public snapshot of a project I develop privately. It was published with credentials, account identifiers and private data removed, so its history starts at publication.
+
 ## Author
 
 Built by Efraim Hernandez · https://efraprojects.com
